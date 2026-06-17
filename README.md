@@ -41,5 +41,19 @@ The following underlying skills are also available as standalone packages for us
 
 For a full overview of Boomi Companion, including concepts, usage guidance, and additional resources, see the [Boomi Companion overview](https://developer.boomi.com/docs/BoomiCompanion/Boomi_companion_overview) on the Boomi Developer Portal.
 
+## Evals and production telemetry
+
+The `evals/boomi-companion/` directory contains a small human-review eval set
+for integration design, Marketplace recipe search, and Data Hub operations. The
+cases are harness-neutral so plugin behavior can be checked before release in
+Claude Code or another agent workspace.
+
+If you publish Boomi Companion plugins through Telvine, keep runtime telemetry
+metadata-only: `skill.invocation.start`, `skill.invocation.end`, and
+`skill.invocation.error` for skill behavior, plus `plugin.component.invoked`
+and `plugin.component.error` for commands, agents, or connector components. Do
+not emit prompts, connector payloads, customer records, tool arguments,
+credentials, or model outputs.
+
 ## Feedback & Issues
 Found a bug or have a feature idea? Email developer-offerings@boomi.com with a clear description, steps to reproduce, and any relevant error messages.
